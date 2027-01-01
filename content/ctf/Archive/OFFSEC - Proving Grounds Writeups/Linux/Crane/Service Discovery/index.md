@@ -124,8 +124,8 @@ Based on discovered services, follow this priority order:
 
 ## Critical Services (Immediate Focus)
 - [ ] [[Archive/OFFSEC - Proving Grounds Writeups/Linux/Crane/80 HTTP|80 HTTP]]
-- [ ] [[OSCP Preparation/OffSec Proving Grounds/Linux/Intermediate/Crane/Service Enumeration/22 SSH|22 SSH]]
+- [ ] 22 SSH (archived notes unavailable)
 
 ## Database Services
-- [ ] [[OSCP Preparation/OffSec Proving Grounds/Linux/Intermediate/Crane/Service Enumeration/3306 MySQL|3306 MySQL]]
+- [ ] 3306 MySQL (archived notes unavailable)
 

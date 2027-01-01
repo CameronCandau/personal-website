@@ -60,6 +60,9 @@ sync_section() {
     dest_path="$dest_dir/$rel_path"
     mkdir -p "$(dirname "$dest_path")"
     cp "$source_file" "$dest_path"
+    if [[ "$name" == "notes" ]]; then
+      sed -i 's|](./opindex-note-standard.md)|](https://github.com/CameronCandau/OpIndex/blob/main/docs/opindex-note-standard.md)|g' "$dest_path"
+    fi
     file_count=$((file_count + 1))
   done < <(find "$repo_dir" -type f -name '*.md' -print0 | sort -z)
 

@@ -7,7 +7,7 @@ Difficulty: Intermediate
 This is my checklist of commands and methodologies to use while taking the OSCP. Feel free to use, adapt for your own use, or open a PR with suggestions!
 
 - Clone this [site's repo](https://github.com/CameronCandau/veilcat-site/tree/v4) or copy [my directory structure + runbooks](https://github.com/CameronCandau/veilcat-site/tree/v4/content/OSCP%20Prep/Methodology%20%26%20References/Template) to create a copy this directory for each machine
-- Start with [[OSCP Preparation/Notes Template/Service Discovery]]
+- Start with [Service Discovery](/pentest/runbooks/service-discovery/)
 - Move between the other pages as applicable.
 
 

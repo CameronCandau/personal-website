@@ -27,7 +27,7 @@ The agent should expect:
 The agent should produce:
 
 - either a new markdown file or an update to an existing file
-- content that follows [opindex-note-standard.md](./opindex-note-standard.md)
+- content that follows [opindex-note-standard.md](https://github.com/CameronCandau/OpIndex/blob/main/docs/opindex-note-standard.md)
 - command entries ready to lint with `opindex --lint-files`
 
 ## Required Behaviors

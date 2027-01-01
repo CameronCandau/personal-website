@@ -98,6 +98,6 @@ nmap -sU --top-ports 100 -T4 -Pn $IP -oA nmap/top_udp
 Based on discovered services, follow this priority order:
 
 - [ ] [[3128 HTTP|3128 HTTP]]
-- [ ] [[OSCP Preparation/OffSec Proving Grounds/Windows/Easy/Squid/Service Enumeration/139,445 SMB|139,445 SMB]]
-- [ ] [[OSCP Preparation/OffSec Proving Grounds/Windows/Easy/Squid/Service Enumeration/135 WMI,MSRPC|135 WMI,MSRPC]]
+- [ ] 139,445 SMB (archived notes unavailable)
+- [ ] 135 WMI,MSRPC (archived notes unavailable)
 

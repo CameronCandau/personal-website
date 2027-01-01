@@ -52,6 +52,8 @@ Here are a few other options I considered. Ultimately, I want to keep a small fo
 
 # Implementation (WIP)
 
+> **Disclaimer:** Leaving this in to preserve history but don't use this -- it was an experiment and was unsafe in many ways.
+
 Discover where my virtual disks are, from the host:
 `qm config <VMID>`
 

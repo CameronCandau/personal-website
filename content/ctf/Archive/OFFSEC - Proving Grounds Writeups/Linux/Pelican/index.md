@@ -128,7 +128,7 @@ Create a listener and run the curl command to receive a reverse shell:
 ![[Pasted image 20250701175224.png]]
 
 # Privilege Escalation
-I'll [upgrade to an interactive shell](/Cheat-Sheets/OSCP/03_shells_and_tunnels#-shell-upgrade) and find the local flag in /home/charles/local.txt:
+I'll upgrade to an interactive shell and find the local flag in /home/charles/local.txt:
 
 ![[Pasted image 20250701175853.png]]
 

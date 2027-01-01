@@ -8,6 +8,13 @@ Hugo site for `cameroncandau.com`.
 hugo server
 ```
 
+Check internal links and images after building:
+
+```bash
+hugo
+python3 scripts/check-internal-links.py public
+```
+
 ## New Blog Posts
 
 Using `archetypes/`:

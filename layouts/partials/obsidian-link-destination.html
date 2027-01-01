@@ -9,6 +9,7 @@
     {{- $pageTarget = replaceRE `#.*$` "" $target -}}
     {{- $fragment = replaceRE `^[^#]*#` "" $target -}}
   {{- end -}}
+  {{- $pageTarget = strings.TrimPrefix "content/" $pageTarget -}}
   {{- $candidates := slice -}}
   {{- if and $page.File (not (hasPrefix $pageTarget "/")) (not (strings.Contains $pageTarget "://")) -}}
     {{- $dir := path.Dir $page.File.Path -}}
@@ -42,10 +43,14 @@
     {{- end -}}
   {{- end -}}
   {{- if and (not $resolved) $page.Section -}}
+    {{- $matches := slice -}}
     {{- range where site.RegularPages "Section" $page.Section -}}
-      {{- if and (not $resolved) .File (eq (path.Base (path.Dir .File.Path)) $pageTarget) -}}
-        {{- $resolved = .RelPermalink -}}
+      {{- if and .File (or (eq .File.ContentBaseName $pageTarget) (eq (path.Base (path.Dir .File.Path)) $pageTarget)) -}}
+        {{- $matches = $matches | append . -}}
       {{- end -}}
+    {{- end -}}
+    {{- if eq (len $matches) 1 -}}
+      {{- $resolved = (index $matches 0).RelPermalink -}}
     {{- end -}}
   {{- end -}}
   {{- if and $resolved $fragment -}}

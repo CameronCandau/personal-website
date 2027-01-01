@@ -138,5 +138,5 @@ Based on discovered services, follow this priority order:
 ## Critical Services (Immediate Focus)
 - [ ] [[Archive/OFFSEC - Proving Grounds Writeups/Linux/Hub/Service Enumeration/80 HTTP|80 HTTP]]
 - [ ] [[8082 HTTP]]
-- [ ] [[9999 HTTP]]
-- [ ] [[OSCP Preparation/OffSec Proving Grounds/Linux/Easy/Hub/Service Enumeration/22 SSH|22 SSH]]
+- [ ] 9999 HTTP (archived notes unavailable)
+- [ ] 22 SSH (archived notes unavailable)
