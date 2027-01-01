@@ -78,12 +78,13 @@ content/blog/x-http-headers/
 
 ## Theme Color Mapping
 
-The cover generator uses colors from `assets/css/schemes/mint-technical.css`:
+The profile image is stored in `assets/img/pfp.png`; `public/` is generated output.
+The cover generator reads colors directly from `assets/css/schemes/ember.css`:
 
-- Background: `--color-neutral-900` (`#181825`)
-- Text gradient start: `--color-primary-300` (`#a6e3a1`)
-- Text gradient middle: `--color-primary-500` (`#76b972`)
-- Text gradient end: `--color-secondary-500` (`#62b7ae`)
+- Background: `--color-neutral-900` (`#0c0a09`)
+- Text gradient start: `--color-primary-300` (`#fcd34d`)
+- Text gradient middle: `--color-primary-500` (`#f59e0b`)
+- Text gradient end: `--color-secondary-500` (`#ea580c`)
 
 ## TODO
 ### Blog Posts

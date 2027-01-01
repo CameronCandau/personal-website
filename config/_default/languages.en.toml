@@ -24,6 +24,7 @@ keybase = "https://keybase.io/cameroncandau"
 
 [params.author]
 name = "Cameron Candau"
+image = "img/pfp.png"
 bio = ""
 headline = "Security Engineer"
 signingFingerprintFile = "/ssh-signing-fingerprints.txt"

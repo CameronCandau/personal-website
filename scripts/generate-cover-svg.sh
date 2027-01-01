@@ -8,8 +8,8 @@ Usage:
   scripts/generate-cover-svg.sh "TEXT" output.svg
 
 Examples:
-  scripts/generate-cover-svg.sh 'x-' content/blog/nightly/x-http-headers/cover.svg
-  scripts/generate-cover-svg.sh 'RFC 6648' content/blog/stable/http-rfcs/cover.svg
+  scripts/generate-cover-svg.sh 'x-' content/blog/x-http-headers/cover.svg
+  scripts/generate-cover-svg.sh 'RFC 6648' content/garden/http-rfcs/cover.svg
 EOF
   exit 1
 fi
@@ -17,10 +17,16 @@ fi
 text="$1"
 output="$2"
 
-accent_a="#a6e3a1"
-accent_b="#76b972"
-accent_c="#62b7ae"
-bg_a="#181825"
+scheme_file="$(dirname "${BASH_SOURCE[0]}")/../assets/css/schemes/ember.css"
+
+color_hex() {
+  awk -v token="$1:" '$1 == token { gsub(/[,;]/, ""); printf "#%02x%02x%02x", $2, $3, $4; found = 1; exit } END { if (!found) exit 1 }' "$scheme_file"
+}
+
+accent_a=$(color_hex --color-primary-300)
+accent_b=$(color_hex --color-primary-500)
+accent_c=$(color_hex --color-secondary-500)
+bg_a=$(color_hex --color-neutral-900)
 
 mkdir -p "$(dirname "$output")"
 
@@ -104,7 +110,7 @@ escaped_text=$(escape_svg "$trimmed_text")
 cat >"$output" <<EOF
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-labelledby="title desc">
   <title id="title">$escaped_text cover image</title>
-  <desc id="desc">Large sharp mint text on a flat dark background, wrapped across multiple lines when needed.</desc>
+  <desc id="desc">Large sharp amber text on a flat dark background, wrapped across multiple lines when needed.</desc>
   <defs>
     <linearGradient id="ink" x1="0%" y1="0%" x2="100%" y2="100%">
       <stop offset="0%" stop-color="$accent_a" />
