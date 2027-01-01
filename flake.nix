@@ -26,7 +26,7 @@
             Dev shell ready.
 
             Preview full site:
-              hugo server
+              hugo server --cleanDestinationDir --disableFastRender
             EOF
           '';
         };

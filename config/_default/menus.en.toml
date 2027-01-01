@@ -22,27 +22,19 @@ pageRef = "blog"
 weight = 1
 
 [[main]]
-name = "Notes"
-pageRef = "notes"
+name = "Digital Garden"
+pageRef = "garden"
 weight = 2
 
-
 [[main]]
-name = "OSCP"
-pageRef = "oscp"
+name = "Projects"
+pageRef = "projects"
 weight = 3
-
-
-[[main]]
-name = "CTF"
-pageRef = "ctf"
-weight = 4
-
 
 [[main]]
 name = "About Me"
 pageRef = "About"
-weight = 5
+weight = 4
 
 #[[main]]
 #  name = "Parent"

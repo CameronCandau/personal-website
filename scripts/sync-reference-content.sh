@@ -7,11 +7,11 @@ SITE_ROOT="$(cd "${SCRIPT_DIR}/.." && pwd)"
 
 NOTES_REPO="${NOTES_REPO:-https://github.com/CameronCandau/Cheatsheets.git}"
 NOTES_REF="${NOTES_REF:-main}"
-NOTES_DIR="${NOTES_DIR:-$SITE_ROOT/content/notes}"
+NOTES_DIR="${NOTES_DIR:-$SITE_ROOT/content/garden/notes}"
 
 PENTEST_REPO="${PENTEST_REPO:-https://github.com/CameronCandau/Pentest-Reference.git}"
 PENTEST_REF="${PENTEST_REF:-main}"
-PENTEST_DIR="${PENTEST_DIR:-$SITE_ROOT/content/oscp/reference}"
+PENTEST_DIR="${PENTEST_DIR:-$SITE_ROOT/content/garden/oscp-reference}"
 
 tmpdir="$(mktemp -d)"
 cleanup() {

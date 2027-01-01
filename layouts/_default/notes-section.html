@@ -1,75 +1,41 @@
 {{ define "main" }}
   {{ .Scratch.Set "scope" "list" }}
-  {{ $itemSingular := .Params.listNounSingular | default "note" }}
-  {{ $itemPlural := .Params.listNounPlural | default "notes" }}
-  {{ $emptyText := .Params.listEmptyText | default "No notes synced yet." }}
-  {{ $useDescriptionMeta := .Params.listUseDescription | default false }}
-
   <header>
     <h1 class="mt-5 text-4xl font-extrabold text-neutral-900 dark:text-neutral">{{ .Title }}</h1>
   </header>
-
-  <section class="mt-0 prose flex max-w-full flex-col dark:prose-invert">
-    <div class="min-w-0 min-h-0 max-w-4xl">
-      {{ with .Params.description }}
-        <p>{{ . }}</p>
-      {{ end }}
-      {{ .Content }}
-    </div>
+  <section class="prose max-w-prose dark:prose-invert">
+    {{ with .Params.description }}<p>{{ . }}</p>{{ end }}
+    {{ .Content }}
   </section>
 
   {{ $pages := .Pages.ByTitle }}
   {{ $groupByDir := .Params.listGroupByDir | default false }}
-  {{ if .Params.listRecursive }}
-    {{ $pages = sort .RegularPagesRecursive "File.Path" }}
-  {{ end }}
-  <section class="blog-section-shell">
-    {{ if gt (len $pages) 0 }}
-      <div class="{{ if $groupByDir }}note-tree{{ else }}notes-list{{ end }}">
-        {{ $sectionDir := "" }}
-        {{ with .File }}
-          {{ $sectionDir = .Dir }}
-        {{ end }}
-        {{ $currentGroup := "" }}
-        {{ range $pages }}
-          {{ $group := "" }}
-          {{ if and $groupByDir .File }}
-            {{ $group = strings.TrimSuffix "/" (strings.TrimPrefix $sectionDir .File.Dir) }}
-          {{ end }}
-          {{ if and $groupByDir (ne $group $currentGroup) }}
-            {{ if ne $currentGroup "" }}
-              </div>
-              </section>
-            {{ end }}
-            <section class="note-group">
-            <h2 class="note-group-title">{{ replace $group "/" " / " }}</h2>
-            <div class="notes-list">
-            {{ $currentGroup = $group }}
-          {{ end }}
-          {{ $title := .Params.title | default .LinkTitle | default .Title | default (partial "page-title.html" .) }}
-          {{ if and .File (or (not .Params.title) (eq $title .Title)) }}
-            {{ $title = .File.ContentBaseName }}
-          {{ end }}
-          <a href="{{ .RelPermalink }}" class="note-row">
-            <div class="note-row-body">
-              <h3 class="note-row-title">{{ $title }}</h3>
-              {{ with .Params.description }}
-                <div class="note-row-meta">
-                  <span>{{ . }}</span>
-                </div>
-              {{ end }}
-            </div>
-          </a>
-        {{ end }}
-        {{ if and $groupByDir (ne $currentGroup "") }}
-          </div>
-          </section>
-        {{ end }}
+  {{ if .Params.listRecursive }}{{ $pages = sort .RegularPagesRecursive "File.Path" }}{{ end }}
+  <section class="mt-8 space-y-4">
+    {{ $sectionDir := "" }}
+    {{ with .File }}{{ $sectionDir = .Dir }}{{ end }}
+    {{ $currentGroup := "" }}
+    {{ range $pages }}
+      {{ $group := "" }}
+      {{ if and $groupByDir .File }}
+        {{ $group = strings.TrimSuffix "/" (strings.TrimPrefix $sectionDir .File.Dir) }}
+      {{ end }}
+      {{ if and $groupByDir (ne $group $currentGroup) }}
+        {{ if ne $currentGroup "" }}</div></section>{{ end }}
+        <section class="mt-8">
+          <h2 class="text-xl font-semibold">{{ replace $group "/" " / " }}</h2>
+          <div class="mt-4 space-y-4">
+        {{ $currentGroup = $group }}
+      {{ end }}
+      {{ $title := .Params.title | default .LinkTitle | default .Title | default (partial "page-title.html" .) }}
+      {{ if and .File (not .Params.title) }}{{ $title = .File.ContentBaseName }}{{ end }}
+      <div>
+        <a href="{{ .RelPermalink }}" class="text-primary-600 hover:underline dark:text-primary-400">{{ $title }}</a>
+        {{ with .Params.description }}<p class="mt-1 text-sm text-neutral-600 dark:text-neutral-400">{{ . }}</p>{{ end }}
       </div>
     {{ else }}
-      <div class="p-4 text-neutral-500 dark:text-neutral-400">
-        {{ $emptyText }}
-      </div>
+      <p>{{ .Params.listEmptyText | default "No notes synced yet." }}</p>
     {{ end }}
+    {{ if and $groupByDir (ne $currentGroup "") }}</div></section>{{ end }}
   </section>
 {{ end }}

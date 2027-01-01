@@ -5,39 +5,58 @@ Hugo site for `cameroncandau.com`.
 ## Dev
 
 ```bash
-hugo server
+hugo server --cleanDestinationDir --disableFastRender
 ```
+
+Drafts are hidden unless you pass `-D`. Cleaning the output removes stale pages
+that were published by an earlier build.
 
 Check internal links and images after building:
 
 ```bash
-hugo
+hugo --cleanDestinationDir
 python3 scripts/check-internal-links.py public
 ```
 
-## New Blog Posts
+Check the tag filter with Node's built-in test runner:
+
+```bash
+node --test scripts/blog-filter.test.cjs
+```
+
+## New Writing
 
 Using `archetypes/`:
 
-Nightly post:
+Blog post:
 
 ```bash
-hugo new --kind nightly blog/nightly/my-post/index.md
+hugo new --kind blog blog/my-post/index.md
 ```
 
-Stable post:
+Digital Garden entry:
 
 ```bash
-hugo new --kind stable blog/stable/my-post/index.md
+hugo new --kind garden garden/my-topic/index.md
 ```
 
 ## OSCP Content
 
-`content/oscp/` contains the overview and timeline, `first-attempt/` writeups,
-the `second-attempt/` tracker and writeups, `study-journal/`, and `reference/`.
-Old page URLs redirect through Hugo aliases. The reference section keeps its
-aliases in `_index.md` so `scripts/sync-reference-content.sh pentest` preserves
-them when importing notes from the Pentest-Reference repository.
+`content/projects/oscp/` contains the overview and timeline, `first-attempt/`
+writeups, and the `second-attempt/` tracker and writeups. The study journal lives
+in `content/blog/oscp-study-journal/`. Series metadata connects these pages.
+Reusable runbooks live in `content/garden/oscp-reference/`; general command
+notes live in `content/garden/notes/`. Both imported sections keep their aliases
+in `_index.md` so `scripts/sync-reference-content.sh` preserves them during sync.
+Old page URLs redirect through Hugo aliases. The CTF archive remains available
+at its existing URLs, without a navbar entry.
+
+## Projects
+
+`content/projects/` holds project overviews and documentation, including the
+versioned homelab builds, retrospectives, and OSCP preparation. Dated study
+updates and learning posts live in `content/blog/`; reusable references live in
+`content/garden/`. Tags and series connect related pages across sections.
 
 ## Cover Images
 
@@ -46,13 +65,13 @@ Procedural SVG generation for posts.
 Generate one:
 
 ```bash
-scripts/generate-cover-svg.sh 'foo' content/blog/nightly/foo/cover.svg
+scripts/generate-cover-svg.sh 'foo' content/blog/foo/cover.svg
 ```
 
 Recommended post layout:
 
 ```text
-content/blog/nightly/x-http-headers/
+content/blog/x-http-headers/
   index.md
   cover.svg
 ```
