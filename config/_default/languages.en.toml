@@ -22,6 +22,15 @@ linkedin = "https://www.linkedin.com/in/cameron-candau/"
 [[params.author.links]]
 keybase = "https://keybase.io/cameroncandau"
 
+[[params.author.links]]
+bluesky = "https://bsky.app/profile/candau.xyz"
+
+[[params.author.links]]
+mastodon = "https://hachyderm.io/@cameroncandau"
+
+[[params.author.links]]
+tangled = "https://tangled.org/candau.xyz"
+
 [params.author]
 name = "Cameron Candau"
 image = "img/pfp.png"
