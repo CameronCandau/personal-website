@@ -43,14 +43,18 @@
     {{- end -}}
   {{- end -}}
   {{- if and (not $resolved) $page.Section -}}
-    {{- $matches := slice -}}
-    {{- range where site.RegularPages "Section" $page.Section -}}
-      {{- if and .File (or (eq .File.ContentBaseName $pageTarget) (eq (path.Base (path.Dir .File.Path)) $pageTarget)) -}}
-        {{- $matches = $matches | append . -}}
+    {{- range slice $page.CurrentSection.RegularPagesRecursive (where site.RegularPages "Section" $page.Section) -}}
+      {{- if not $resolved -}}
+        {{- $matches := slice -}}
+        {{- range . -}}
+          {{- if and .File (or (eq .File.ContentBaseName $pageTarget) (eq (path.Base (path.Dir .File.Path)) $pageTarget)) -}}
+            {{- $matches = $matches | append . -}}
+          {{- end -}}
+        {{- end -}}
+        {{- if eq (len $matches) 1 -}}
+          {{- $resolved = (index $matches 0).RelPermalink -}}
+        {{- end -}}
       {{- end -}}
-    {{- end -}}
-    {{- if eq (len $matches) 1 -}}
-      {{- $resolved = (index $matches 0).RelPermalink -}}
     {{- end -}}
   {{- end -}}
   {{- if and $resolved $fragment -}}

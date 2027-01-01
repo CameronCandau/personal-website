@@ -31,6 +31,14 @@ Stable post:
 hugo new --kind stable blog/stable/my-post/index.md
 ```
 
+## OSCP Content
+
+`content/oscp/` contains the overview and timeline, `first-attempt/` writeups,
+the `second-attempt/` tracker and writeups, `study-journal/`, and `reference/`.
+Old page URLs redirect through Hugo aliases. The reference section keeps its
+aliases in `_index.md` so `scripts/sync-reference-content.sh pentest` preserves
+them when importing notes from the Pentest-Reference repository.
+
 ## Cover Images
 
 Procedural SVG generation for posts.

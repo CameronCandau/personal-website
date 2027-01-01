@@ -1,7 +1,7 @@
 ---
 title: CTF
 layout: notes-section
-description: write-ups for CTF challenges, OffSec Proving Grounds, and related OSCP prep
+description: writeups for CTF competitions and challenges
 listNounSingular: section
 listNounPlural: sections
 listUseDescription: true

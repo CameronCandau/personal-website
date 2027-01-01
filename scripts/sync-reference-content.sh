@@ -11,7 +11,7 @@ NOTES_DIR="${NOTES_DIR:-$SITE_ROOT/content/notes}"
 
 PENTEST_REPO="${PENTEST_REPO:-https://github.com/CameronCandau/Pentest-Reference.git}"
 PENTEST_REF="${PENTEST_REF:-main}"
-PENTEST_DIR="${PENTEST_DIR:-$SITE_ROOT/content/pentest}"
+PENTEST_DIR="${PENTEST_DIR:-$SITE_ROOT/content/oscp/reference}"
 
 tmpdir="$(mktemp -d)"
 cleanup() {

@@ -1,7 +1,7 @@
 ---
 title: Archive
 layout: notes-section
-description: older CTF challenge write-ups and archived Proving Grounds notes
+description: older CTF competition and challenge writeups
 listNounSingular: section
 listNounPlural: sections
 listUseDescription: true
